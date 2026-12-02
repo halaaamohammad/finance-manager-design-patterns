@@ -34,8 +34,10 @@ class TestPrintObserver(unittest.TestCase):
 
         self.assertEqual(
             messages,
-            ["Transaction($1200, category='TransactionCategory.INCOME') "
-             "-> balance: $1,375.00"],
+            [
+                "Transaction($1200, category='TransactionCategory.INCOME') "
+                "-> balance: $1,375.00"
+            ],
         )
 
     def test_prints_when_registered_on_the_balance(self):
@@ -57,7 +59,9 @@ class TestLowBalanceAlertObserver(unittest.TestCase):
 
     def setUp(self):
         self.messages = []
-        self.observer = LowBalanceAlertObserver(threshold=100, output=self.messages.append)
+        self.observer = LowBalanceAlertObserver(
+            threshold=100, output=self.messages.append
+        )
 
     def test_no_alert_above_the_threshold(self):
         self.observer.update(150, Transaction(150, INCOME))
@@ -72,7 +76,8 @@ class TestLowBalanceAlertObserver(unittest.TestCase):
         self.observer.update(40, Transaction(60, EXPENSE))
         self.assertTrue(self.observer.alert_triggered)
         self.assertEqual(
-            self.messages, ["ALERT: balance $40.00 is below the $100.00 threshold!"]
+            self.messages,
+            ["ALERT: balance $40.00 is below the $100.00 threshold!"],
         )
 
     def test_alert_clears_when_balance_recovers(self):

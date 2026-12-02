@@ -22,7 +22,9 @@ class Transaction:
             return Transaction(self.amount, TransactionCategory.EXPENSE)
         if self.category == TransactionCategory.EXPENSE:
             return Transaction(self.amount, TransactionCategory.INCOME)
-        raise ValueError(f"Cannot invert a transaction of category {self.category!r}.")
+        raise ValueError(
+            f"Cannot invert a transaction of category {self.category!r}."
+        )
 
     def __str__(self):
         return f"Transaction(${self.amount}, category='{self.category}')"

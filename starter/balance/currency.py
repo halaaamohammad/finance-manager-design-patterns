@@ -2,6 +2,6 @@
 
 
 def format_currency(amount: float) -> str:
-    """Format ``amount`` as dollars, e.g. 1375 -> '$1,375.00', -40 -> '-$40.00'."""
+    """Format ``amount`` as dollars: 1375 -> '$1,375.00', -40 -> '-$40.00'."""
     sign = "-" if amount < 0 else ""
     return f"{sign}${abs(amount):,.2f}"

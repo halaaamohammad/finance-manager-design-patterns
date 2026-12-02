@@ -1,9 +1,0 @@
-[flake8]
-max-line-length = 100
-exclude = venv,__pycache__
-# The four test files below come from the course starter and are left unmodified.
-per-file-ignores =
-    balance/test_balance.py:E302,E305,W291,W293,W391
-    balance/test_balance_observer.py:E302,E305,W291,W293,W391
-    transaction/test_transaction.py:E302,E305,W291,W293,W391
-    transaction/test_transaction_adapter.py:E302,E305,W291,W293,W391

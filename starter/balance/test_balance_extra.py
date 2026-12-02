@@ -46,7 +46,10 @@ class TestBalanceValidation(unittest.TestCase):
     def test_invalid_amounts_are_rejected(self):
         bad_amounts = [0, -5, "10", None, True, float("nan"), float("inf")]
         for amount in bad_amounts:
-            for operation in (self.balance.add_income, self.balance.add_expense):
+            for operation in (
+                self.balance.add_income,
+                self.balance.add_expense,
+            ):
                 with self.subTest(amount=amount, operation=operation.__name__):
                     with self.assertRaises(ValueError):
                         operation(amount)
@@ -76,7 +79,9 @@ class TestBalanceObservers(unittest.TestCase):
     def tearDown(self):
         self.balance.clear_observers()
 
-    def test_registered_observer_is_notified_with_balance_and_transaction(self):
+    def test_registered_observer_is_notified_with_balance_and_transaction(
+        self,
+    ):
         self.balance.register_observer(self.observer)
         transaction = Transaction(80, INCOME)
 
@@ -138,7 +143,9 @@ class TestBalanceObservers(unittest.TestCase):
 
     def test_observer_may_unsubscribe_while_being_notified(self):
         self.observer.update.side_effect = (
-            lambda balance, transaction: self.balance.remove_observer(self.observer)
+            lambda balance, transaction: self.balance.remove_observer(
+                self.observer
+            )
         )
         other = Mock()
         self.balance.register_observer(self.observer)

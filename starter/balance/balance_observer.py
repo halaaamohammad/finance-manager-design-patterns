@@ -7,7 +7,7 @@ from balance.currency import format_currency
 
 
 class IBalanceObserver(ABC):
-    """Observer interface: anything that wants to hear about balance changes."""
+    """Observer interface: anything that wants to hear of balance changes."""
 
     @abstractmethod
     def update(self, balance, transaction):
@@ -56,5 +56,6 @@ class LowBalanceAlertObserver(IBalanceObserver):
             )
 
 
-# The assignment text calls the printing observer "PrintBalance"; keep both names.
+# The assignment text calls the printing observer "PrintBalance";
+# keep both names.
 PrintBalanceObserver = PrintObserver

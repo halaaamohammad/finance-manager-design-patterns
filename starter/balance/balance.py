@@ -11,7 +11,7 @@ from transaction.transaction_category import TransactionCategory
 
 
 class Balance:
-    """Singleton to track the balance, and the Subject of the Observer pattern."""
+    """Singleton balance; also the Subject of the Observer pattern."""
 
     _instance: Optional["Balance"] = None
     _lock = threading.Lock()
@@ -19,14 +19,16 @@ class Balance:
     def __init__(self):
         """Initialize the balance. Prevent direct instantiation."""
         if Balance._instance is not None:
-            raise RuntimeError("Balance is a singleton; use Balance.get_instance().")
+            raise RuntimeError(
+                "Balance is a singleton; use Balance.get_instance()."
+            )
         self._balance = 0.0
         self._observers: List[IBalanceObserver] = []
         Balance._instance = self
 
     @classmethod
     def get_instance(cls) -> "Balance":
-        """Return the single Balance, creating it on first use (thread-safe)."""
+        """Return the single Balance, created on first use (thread-safe)."""
         if cls._instance is None:
             with cls._lock:
                 if cls._instance is None:
@@ -36,7 +38,7 @@ class Balance:
     # --- Observer pattern: subject side ---
 
     def register_observer(self, observer: IBalanceObserver) -> None:
-        """Subscribe ``observer`` to balance changes (ignored if already added)."""
+        """Subscribe ``observer`` to balance changes (once only)."""
         if observer not in self._observers:
             self._observers.append(observer)
 
@@ -50,7 +52,7 @@ class Balance:
         self._observers.clear()
 
     def _notify_observers(self, transaction) -> None:
-        # Iterate over a copy so observers may unsubscribe while being notified.
+        # Iterate over a copy so observers may unsubscribe while notified.
         for observer in list(self._observers):
             observer.update(self._balance, transaction)
 
@@ -61,7 +63,9 @@ class Balance:
         """Raise ValueError unless ``amount`` is a finite number above zero."""
         is_number = isinstance(amount, Real) and not isinstance(amount, bool)
         if not is_number or not math.isfinite(amount) or amount <= 0:
-            raise ValueError(f"Amount must be a positive number, got {amount!r}.")
+            raise ValueError(
+                f"Amount must be a positive number, got {amount!r}."
+            )
 
     def reset(self):
         """Reset the net balance to zero (observers stay registered)."""
@@ -79,7 +83,7 @@ class Balance:
 
     def apply_transaction(self, transaction):
         """
-        Apply a Transaction object to update the balance, then notify observers.
+        Apply a Transaction to update the balance, then notify observers.
 
         Args:
             transaction (Transaction): The transaction to apply.
@@ -92,7 +96,9 @@ class Balance:
         elif transaction.category == TransactionCategory.EXPENSE:
             self.add_expense(transaction.amount)
         else:
-            raise ValueError(f"Unsupported transaction category: {transaction.category!r}.")
+            raise ValueError(
+                f"Unsupported transaction category: {transaction.category!r}."
+            )
         self._notify_observers(transaction)
 
     def get_balance(self):

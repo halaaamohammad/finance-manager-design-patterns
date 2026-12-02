@@ -26,7 +26,9 @@ class TestMain(unittest.TestCase):
     def test_main_shows_exactly_one_low_balance_alert(self):
         output = self.run_main()
         self.assertEqual(output.count("ALERT"), 1)
-        self.assertIn("ALERT: balance $50.00 is below the $100.00 threshold!", output)
+        self.assertIn(
+            "ALERT: balance $50.00 is below the $100.00 threshold!", output
+        )
 
     def test_main_demonstrates_undo_and_redo(self):
         output = self.run_main()

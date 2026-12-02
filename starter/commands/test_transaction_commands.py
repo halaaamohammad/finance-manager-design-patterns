@@ -25,14 +25,18 @@ class TestApplyTransactionCommand(unittest.TestCase):
 
     def test_execute_applies_the_transaction(self):
         self.command.execute()
-        self.balance.apply_transaction.assert_called_once_with(self.transaction)
+        self.balance.apply_transaction.assert_called_once_with(
+            self.transaction
+        )
 
     def test_execute_does_nothing_until_called(self):
         self.balance.apply_transaction.assert_not_called()
 
     def test_undo_applies_the_inverse_transaction(self):
         self.command.undo()
-        self.balance.apply_transaction.assert_called_once_with(Transaction(75, INCOME))
+        self.balance.apply_transaction.assert_called_once_with(
+            Transaction(75, INCOME)
+        )
 
 
 class TestTransactionManager(unittest.TestCase):
@@ -128,8 +132,13 @@ class TestTransactionManager(unittest.TestCase):
         manager.undo()
         manager.redo()
 
-        applied = [call.args[0] for call in fake_balance.apply_transaction.call_args_list]
-        self.assertEqual(applied, [transaction, transaction.inverse(), transaction])
+        applied = [
+            call.args[0]
+            for call in fake_balance.apply_transaction.call_args_list
+        ]
+        self.assertEqual(
+            applied, [transaction, transaction.inverse(), transaction]
+        )
 
 
 if __name__ == "__main__":

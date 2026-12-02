@@ -6,7 +6,7 @@ from commands.transaction_command import ApplyTransactionCommand, Command
 
 
 class TransactionManager:
-    """Invoker of the Command pattern: applies transactions with undo and redo."""
+    """Invoker of the Command pattern: applies transactions, undo and redo."""
 
     def __init__(self, balance):
         self._balance = balance

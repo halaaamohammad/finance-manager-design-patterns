@@ -18,17 +18,26 @@ class TestTransactionExtras(unittest.TestCase):
         self.assertNotEqual(Transaction(10, INCOME), (10, INCOME))
 
     def test_equal_transactions_have_equal_hashes(self):
-        self.assertEqual(hash(Transaction(10, INCOME)), hash(Transaction(10, INCOME)))
-        self.assertEqual(len({Transaction(10, INCOME), Transaction(10, INCOME)}), 1)
+        self.assertEqual(
+            hash(Transaction(10, INCOME)), hash(Transaction(10, INCOME))
+        )
+        self.assertEqual(
+            len({Transaction(10, INCOME), Transaction(10, INCOME)}), 1
+        )
 
     def test_repr_shows_amount_and_category(self):
         self.assertEqual(
-            repr(Transaction(10, INCOME)), "Transaction(10, <TransactionCategory.INCOME: 'Income'>)"
+            repr(Transaction(10, INCOME)),
+            "Transaction(10, <TransactionCategory.INCOME: 'Income'>)",
         )
 
     def test_inverse_flips_the_category(self):
-        self.assertEqual(Transaction(10, INCOME).inverse(), Transaction(10, EXPENSE))
-        self.assertEqual(Transaction(10, EXPENSE).inverse(), Transaction(10, INCOME))
+        self.assertEqual(
+            Transaction(10, INCOME).inverse(), Transaction(10, EXPENSE)
+        )
+        self.assertEqual(
+            Transaction(10, EXPENSE).inverse(), Transaction(10, INCOME)
+        )
 
     def test_inverse_of_inverse_is_the_original(self):
         original = Transaction(7.5, INCOME)
@@ -39,11 +48,13 @@ class TestTransactionExtras(unittest.TestCase):
             Transaction(10, object()).inverse()
 
     def test_category_values(self):
-        self.assertEqual({c.name for c in TransactionCategory}, {"INCOME", "EXPENSE"})
+        self.assertEqual(
+            {c.name for c in TransactionCategory}, {"INCOME", "EXPENSE"}
+        )
 
 
 class FakeExternalTransaction:
-    """A different third-party shape: proves the adapter is not freelance-only."""
+    """Another third-party shape: the adapter is not freelance-only."""
 
     def __init__(self, amount, typ):
         self.amount = amount
@@ -55,7 +66,8 @@ class TestTransactionAdapterExtras(unittest.TestCase):
     def test_amount_and_type_are_converted(self):
         external = ExternalFreelanceIncome(1200.5, "INV-1", "App")
         self.assertEqual(
-            TransactionAdapter(external).to_transaction(), Transaction(1200.5, INCOME)
+            TransactionAdapter(external).to_transaction(),
+            Transaction(1200.5, INCOME),
         )
 
     def test_external_invoice_details_do_not_leak_into_the_transaction(self):
@@ -79,7 +91,12 @@ class TestTransactionAdapterExtras(unittest.TestCase):
     def test_external_freelance_income_keeps_its_details(self):
         external = ExternalFreelanceIncome(500, "INV-9", "Logo design")
         self.assertEqual(
-            (external.amount, external.invoice_id, external.description, external.typ),
+            (
+                external.amount,
+                external.invoice_id,
+                external.description,
+                external.typ,
+            ),
             (500, "INV-9", "Logo design", "income"),
         )
 

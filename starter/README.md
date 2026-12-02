@@ -19,7 +19,7 @@ Run the tests (all use the built-in `unittest`):
 python -m unittest discover -v
 ```
 
-PEP 8 check (`flake8` is a development tool only): `pip install flake8 && flake8 .`
+PEP 8 check (a development tool only, with default settings and no exemptions): `pip install pycodestyle && pycodestyle .`
 
 Example output of `python main.py`:
 

@@ -37,5 +37,7 @@ class TransactionAdapter:
 
         category = _CATEGORY_BY_EXTERNAL_TYPE.get(str(external_type).lower())
         if category is None:
-            raise ValueError(f"Unsupported external transaction type: {external_type!r}.")
+            raise ValueError(
+                f"Unsupported external transaction type: {external_type!r}."
+            )
         return Transaction(amount, category)
